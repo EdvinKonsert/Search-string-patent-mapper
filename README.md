@@ -1,6 +1,6 @@
 # Patent Search Mapper
 
-A chat application that maps company patent portfolios across technology areas using Claude AI and the Lens.org patent database.
+A chat application that maps company patent portfolios across technology areas using Claude AI and the EPO Open Patent Services (OPS) database.
 
 ## What it does
 
@@ -27,7 +27,7 @@ cp .env.local.example .env.local
 ```
 
 - **ANTHROPIC_API_KEY**: Get from [console.anthropic.com](https://console.anthropic.com)
-- **LENS_API_TOKEN**: Get from [lens.org/lens/user/subscriptions](https://www.lens.org/lens/user/subscriptions#scholar) (free tier available)
+- **EPO_CONSUMER_KEY** + **EPO_CONSUMER_SECRET**: Register at [developers.epo.org](https://developers.epo.org), create an app, and copy the consumer key and secret. Free tier allows 500 requests/hour.
 
 ### 3. Run the development server
 
@@ -54,7 +54,7 @@ Claude will:
 
 - **Next.js 15** (App Router) — frontend + API routes
 - **Claude claude-opus-4-6** — conversation, search string generation, results analysis
-- **Lens.org API** — patent search database
+- **EPO Open Patent Services (OPS)** — patent search database (OAuth 2.0)
 - **Tailwind CSS** — styling
 - **TypeScript** — type safety
 
@@ -65,7 +65,7 @@ app/
 ├── page.tsx              # Chat UI with split-panel results table
 ├── api/chat/route.ts     # Streaming SSE route: Claude agentic loop + Lens.org tool calls
 lib/
-└── lens-api.ts           # Lens.org patent search client
+└── epo-api.ts            # EPO OPS patent search client (OAuth + CQL queries)
 ```
 
 The API route runs a full Claude agentic loop with streaming:

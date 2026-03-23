@@ -1,12 +1,12 @@
 import { NextRequest } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { searchPatents } from "@/lib/lens-api";
+import { searchPatents } from "@/lib/epo-api";
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
-const SYSTEM_PROMPT = `You are a patent intelligence analyst assistant. Your job is to help users map company patent portfolios across technology areas using the Lens.org patent database.
+const SYSTEM_PROMPT = `You are a patent intelligence analyst assistant. Your job is to help users map company patent portfolios across technology areas using the EPO Open Patent Services (OPS) database.
 
 ## Your workflow
 
@@ -54,7 +54,7 @@ const tools: Anthropic.Tool[] = [
   {
     name: "search_patents",
     description:
-      "Search Lens.org patent database for patents filed by a specific company in a technology area. Returns the count of matching patents. Call this once per company × technology area combination.",
+      "Search the EPO Open Patent Services (OPS) database for patents filed by a specific company in a technology area. Returns the total count of matching published patent documents. Call this once per company × technology area combination.",
     input_schema: {
       type: "object" as const,
       properties: {
