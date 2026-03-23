@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Markdown-style message formatting */
+.message-content p {
+  margin-bottom: 0.5rem;
+}
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+.message-content ul, .message-content ol {
+  margin: 0.25rem 0 0.5rem 1.25rem;
+}
+.message-content li {
+  margin-bottom: 0.125rem;
+}
+.message-content strong, .message-content b {
+  font-weight: 600;
+}
+.message-content code {
+  background: rgba(0,0,0,0.07);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.875em;
+  font-family: ui-monospace, monospace;
+}
+.message-content pre {
+  background: rgba(0,0,0,0.07);
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.875em;
+  margin: 0.5rem 0;
+}
+.message-content h1, .message-content h2, .message-content h3 {
+  font-weight: 600;
+  margin: 0.75rem 0 0.25rem;
+}
